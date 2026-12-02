@@ -197,9 +197,10 @@ void MclagLink::setPortIsolate(char *msg)
         MRVL_PRST_PLATFORM_SUBSTRING,
         MRVL_TL_PLATFORM_SUBSTRING,
         /*
-         * Mellanox: the L3 ACL table type does not support the OUT_PORTS
-         * match. Because of that, orchagent rejects the rule that the ACL
-         * fallback below creates, and the peer link is never isolated.
+         * Mellanox: the Mellanox SAI implements isolation groups. The ACL
+         * fallback below never isolates the peer link on any platform: the
+         * fallback creates an ACL table of type L3, orchagent's L3 table
+         * type has no OUT_PORTS match, so orchagent rejects the rule.
          */
         MLNX_PLATFORM_SUBSTRING
     };
