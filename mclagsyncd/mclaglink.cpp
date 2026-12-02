@@ -195,7 +195,13 @@ void MclagLink::setPortIsolate(char *msg)
         CTC_PLATFORM_SUBSTRING,
         CLX_PLATFORM_SUBSTRING,
         MRVL_PRST_PLATFORM_SUBSTRING,
-        MRVL_TL_PLATFORM_SUBSTRING
+        MRVL_TL_PLATFORM_SUBSTRING,
+        /*
+         * Mellanox: the L3 ACL table type does not support the OUT_PORTS
+         * match. Because of that, orchagent rejects the rule that the ACL
+         * fallback below creates, and the peer link is never isolated.
+         */
+        MLNX_PLATFORM_SUBSTRING
     };
 
     const char *platform = getenv("platform");
